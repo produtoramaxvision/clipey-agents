@@ -1,0 +1,17 @@
+{
+	"description": "Keeps the shell of the clipey-voice agent to the one synthesis script.",
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/voice-bash-guard.mjs\"",
+						"timeout": 10
+					}
+				]
+			}
+		]
+	}
+}

@@ -1,0 +1,65 @@
+Clipey Agent Plugin: Proprietary License
+
+Copyright (c) 2025-2026 Produtora MaxVision, CNPJ 38.386.434/0001-44, Brazil.
+All rights reserved.
+
+This License applies to version 1.16.2 of the Clipey Agent Plugin and to every later version, and
+to the skills, agent definitions, scripts, documentation, manifests and generated references in
+this repository that Produtora MaxVision wrote (the "Plugin"). Third-party components keep their own
+licences, as described in section 4. This License does not apply to Clipey, the
+desktop application, which is licensed under its own terms. Versions of this plugin up to and
+including 1.16.0 were published under the MIT License; see the file NOTICE.
+
+1. Grant. Produtora MaxVision grants you a personal, non-exclusive, non-transferable, revocable
+   licence to install the Plugin and to use it, unmodified, with a copy of Clipey that you are
+   entitled to use, for personal or commercial work, under the Clipey terms of service
+   (https://clipey.com.br/en/terms/) and privacy policy (https://clipey.com.br/en/privacy/).
+   The videos and other files you make with Clipey are yours.
+
+2. Restrictions. Except as this License or mandatory law expressly allows, you must not:
+   a. copy or reproduce the Plugin, other than the copies the installation and ordinary use of
+      the Plugin create, and one backup copy;
+   b. modify, adapt, translate or create derivative works of the Plugin;
+   c. distribute, publish, sublicense, lend, rent, lease, host as a service, or otherwise make
+      the Plugin available to anyone else, in whole or in part, including in another plugin,
+      marketplace, repository or package;
+   d. sell or resell the Plugin, or charge for access to it;
+   e. reverse engineer, decompile or disassemble any executable part of the Plugin, or attempt to
+      obtain source code that is not already provided to you in readable form;
+   f. remove or alter copyright, licence or attribution notices;
+   g. use the Plugin to build, train or improve a product that competes with Clipey, or to
+      circumvent a limit, switch or approval of Clipey, such as the Enable MCP server switch,
+      the agent spending limit or the file-path approvals.
+
+3. Ownership. The Plugin is licensed, not sold. Produtora MaxVision and its licensors keep all
+   rights, title and interest in it, including all intellectual property rights. "Clipey" and
+   the Clipey logo identify the Clipey product; this License gives you no right to use them as a
+   trademark. No rights are granted by implication or estoppel.
+
+4. Third-party components keep their own licences.
+
+5. Feedback. If you send Produtora MaxVision suggestions about the Plugin, it may use them without
+   obligation to you.
+
+6. Termination. This License ends automatically if you breach it. On termination you must stop
+   using the Plugin and delete your copies. Sections 2, 3, 7, 8 and 9 survive termination.
+   Copies of earlier versions that you received under the MIT License keep the rights that
+   licence gave you for those copies.
+
+7. No warranty. To the extent permitted by law, the Plugin is provided "as is" and "as available",
+   without warranty of any kind, express or implied, including merchantability, fitness for a
+   particular purpose and non-infringement. The Plugin is text that instructs an AI agent; the
+   agent's actions, and what you publish with it, are your responsibility.
+
+8. Limitation of liability. To the extent permitted by law, Produtora MaxVision is not liable for
+   indirect, incidental, special or consequential damages, or for loss of profits, data or
+   goodwill, arising from the Plugin or its use. Nothing in this License excludes liability that
+   the law does not allow to be excluded, nor your rights as a consumer under Brazilian law.
+
+9. Governing law and forum. This License is governed by the laws of the Federative Republic of
+   Brazil, including Law 9.609/1998 (software) and Law 9.610/1998 (copyright). The courts of the
+   comarca of Sao Paulo, State of Sao Paulo, Brazil, have exclusive jurisdiction over any dispute
+   arising from it, except where mandatory law gives a consumer another forum.
+
+10. Contact. Questions about this License and requests for another licence: use the contact channel
+    on https://clipey.com.br.

@@ -1,0 +1,31 @@
+{
+	"name": "clipey-agents",
+	"version": "1.17.0",
+	"description": "Clipey for your agent: record, edit, caption, clip, voice, export and publish video. Guides served to your Clipey account, five agents, and Clipey's local tools.",
+	"author": {
+		"name": "Produtora MaxVision",
+		"url": "https://clipey.com.br"
+	},
+	"homepage": "https://clipey.com.br",
+	"repository": "https://github.com/produtoramaxvision/clipey-agents",
+	"license": "SEE LICENSE IN LICENSE",
+	"keywords": ["clipey", "screen recording", "video editing", "captions", "clipagem", "publishing"],
+	"skills": "./skills/",
+	"mcpServers": "./codex.mcp.json",
+	"interface": {
+		"displayName": "Clipey Agents",
+		"shortDescription": "Record, edit, caption, clip and publish",
+		"longDescription": "Guides for driving Clipey screen capture and editing, served to your Clipey account. The video work runs on your computer: add Clipey's local server with codex mcp add.",
+		"developerName": "Produtora MaxVision",
+		"category": "Developer Tools",
+		"websiteURL": "https://clipey.com.br/",
+		"supportURL": "mailto:contato@clipey.com.br",
+		"privacyPolicyURL": "https://clipey.com.br/en/privacy/",
+		"termsOfServiceURL": "https://clipey.com.br/en/terms/",
+		"defaultPrompt": [
+			"Record a short demo of this app.",
+			"Cut this recording into short vertical clips from its strongest moments.",
+			"Caption this recording and export it."
+		]
+	}
+}

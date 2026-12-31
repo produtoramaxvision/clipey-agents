@@ -1,0 +1,16 @@
+NOTICE
+
+1. Licence history of the plugin
+
+   Versions of the Clipey agent plugin up to and including 1.16.0 (repository
+   produtoramaxvision/clipey-plugin, tag v1.16.0, commit 1ea3bbf) were
+   published under the MIT License. A licence granted under the MIT License cannot be revoked for the
+   copies of those versions that people already received: they may keep using, copying, modifying and
+   redistributing those copies under the MIT License.
+
+   From version 1.16.2 onward this plugin is proprietary: see the file LICENSE.
+
+2. Other notices
+
+   Clipey is a product of Produtora MaxVision. Third-party components of the Clipey desktop application
+   keep their own licences, listed in the application.

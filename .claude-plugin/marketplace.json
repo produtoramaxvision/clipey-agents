@@ -1,0 +1,16 @@
+{
+	"name": "clipey-agents",
+	"owner": {
+		"name": "Produtora MaxVision",
+		"url": "https://clipey.com.br"
+	},
+	"description": "Clipey for your agent: record, edit, caption, clip, voice, export and publish video. Guides served to your Clipey account, five agents, and Clipey's local tools.",
+	"plugins": [
+		{
+			"name": "clipey-agents",
+			"source": "./plugins/clipey-agents",
+			"description": "Clipey for your agent: record, edit, caption, clip, voice, export and publish video. Guides served to your Clipey account, five agents, and Clipey's local tools.",
+			"version": "1.17.0"
+		}
+	]
+}

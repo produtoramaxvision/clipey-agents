@@ -1,0 +1,14 @@
+{
+	"name": "clipey-agents",
+	"displayName": "Clipey Agents",
+	"description": "Clipey for your agent: record, edit, caption, clip, voice, export and publish video. Guides served to your Clipey account, five agents, and Clipey's local tools.",
+	"version": "1.17.0",
+	"author": {
+		"name": "Produtora MaxVision",
+		"url": "https://clipey.com.br"
+	},
+	"homepage": "https://clipey.com.br",
+	"repository": "https://github.com/produtoramaxvision/clipey-agents",
+	"license": "SEE LICENSE IN LICENSE",
+	"keywords": ["clipey", "screen recording", "video editing", "captions", "clipagem", "publishing"]
+}

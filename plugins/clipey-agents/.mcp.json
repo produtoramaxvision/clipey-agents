@@ -1,0 +1,12 @@
+{
+	"mcpServers": {
+		"clipey": {
+			"command": "node",
+			"args": ["${CLAUDE_PLUGIN_ROOT}/scripts/clipey-mcp.mjs"]
+		},
+		"guides": {
+			"type": "http",
+			"url": "https://plugin.clipey.com.br/mcp"
+		}
+	}
+}
