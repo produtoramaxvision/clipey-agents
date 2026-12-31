@@ -91,9 +91,11 @@ export function candidatePaths(platform, env, home, arch = process.arch) {
 function findOnPath(env, platform) {
 	const names = platform === "win32" ? ["clipey.exe", "Clipey.exe"] : ["clipey"];
 	for (const dir of (env.PATH ?? env.Path ?? "").split(path.delimiter)) {
+		// A relative entry would run a file of whatever folder the session was opened in.
+		if (!path.isAbsolute(dir)) continue;
 		for (const name of names) {
 			const full = path.join(dir, name);
-			if (dir && isRunnable(full)) {
+			if (isRunnable(full)) {
 				return full;
 			}
 		}
@@ -109,6 +111,9 @@ export function findClipeyExecutable(
 	exists = isRunnable,
 ) {
 	if (env.CLIPEY_EXECUTABLE) {
+		if (!(platform === "win32" ? path.win32 : path.posix).isAbsolute(env.CLIPEY_EXECUTABLE)) {
+			throw new Error(`CLIPEY_EXECUTABLE must be a full path: ${env.CLIPEY_EXECUTABLE}`);
+		}
 		if (!exists(env.CLIPEY_EXECUTABLE)) {
 			const hint = /\.app[\\/]?$/.test(env.CLIPEY_EXECUTABLE)
 				? " On macOS point it at Contents/MacOS/Clipey inside the .app."

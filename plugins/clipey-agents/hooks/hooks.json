@@ -1,9 +1,9 @@
 {
-	"description": "Keeps the shell of the clipey-voice agent to the one synthesis script.",
+	"description": "Keeps the clipey-voice agent to the one synthesis script and to the file of its arguments.",
 	"hooks": {
 		"PreToolUse": [
 			{
-				"matcher": "Bash",
+				"matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit",
 				"hooks": [
 					{
 						"type": "command",

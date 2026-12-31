@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // PreToolUse hook (hooks/hooks.json). The clipey-voice agent has Bash for one command only, the
-// synthesis script. Every other caller is left to the normal permission flow.
+// synthesis script, and Write for one file only, the arguments of that command (voice*.json) outside
+// this plugin. Every other caller is left to the normal permission flow.
 //
 // The accepted form is exact: node <this plugin>/scripts/clipey-synthesize.mjs --args <file>
 // --out <folder>. Anything that a shell could read as a second command is refused.
-import { realpathSync } from "node:fs";
+import { lstatSync, realpathSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -12,6 +13,7 @@ import { isMain } from "./clipey-mcp.mjs";
 
 export const VOICE_AGENT = "clipey-agents:clipey-voice";
 const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), "clipey-synthesize.mjs");
+const WRITERS = ["Write", "Edit", "MultiEdit", "NotebookEdit"];
 
 // A word is single-quoted, double-quoted without expansion, or plain. In double quotes a
 // backslash is kept (Windows paths), but not one that would escape the closing quote.
@@ -20,11 +22,13 @@ const FORM = new RegExp(String.raw`^ *node +(${WORD}) +--args +(${WORD}) +--out 
 
 const unquote = (word) => (/^['"]/.test(word) ? word.slice(1, -1) : word);
 
+// \\server\share, \\?\ and \\.\: Windows signs in to the server as soon as such a path is touched.
+const isNetworkPath = (value) => /^[\\/]{2}/.test(value);
+
 function samePath(given, expected, platform) {
-	const spell = (value) => {
-		const text = value.replace(/\\/g, "/");
-		return platform === "win32" ? text.replace(/^\/([A-Za-z])\//, "$1:/") : text;
-	};
+	// A backslash separates folders on Windows only; elsewhere it is a letter of the name.
+	const spell = (value) =>
+		platform === "win32" ? value.replace(/\\/g, "/").replace(/^\/([A-Za-z])\//, "$1:/") : value;
 	const normalize = (value) => {
 		const text = path.posix.normalize(value);
 		return platform === "win32" ? text.toLowerCase() : text;
@@ -48,20 +52,67 @@ export function isSynthesisCommand(command, script = SCRIPT, platform = process.
 	// The whole string must be one line with nothing before or after the form.
 	if (/[\r\n]/.test(command)) return false;
 	const match = FORM.exec(command);
-	return match !== null && samePath(unquote(match[1]), script, platform);
+	if (match === null) return false;
+	const [given, args, out] = match.slice(1).map(unquote);
+	// Before any look at the disk: resolving a network path is already a connection.
+	if ([given, args, out].some(isNetworkPath)) return false;
+	return samePath(given, script, platform);
 }
 
-/** @param {{agent_type?: string, tool_name?: string, tool_input?: {command?: string}}} input */
+/** The real path of a file that may not exist yet: its nearest existing folder is resolved. */
+function realTarget(file) {
+	const rest = [];
+	for (let at = path.resolve(file); ; at = path.dirname(at)) {
+		try {
+			return path.join(realpathSync(at), ...rest);
+		} catch (error) {
+			// A link to nowhere exists but has no real path: what it would create is unknown.
+			if (error.code !== "ENOENT" || lstatSync(at, { throwIfNoEntry: false })) throw error;
+			if (path.dirname(at) === at) throw error;
+			rest.unshift(path.basename(at));
+		}
+	}
+}
+
+/** Whether the voice agent may write this file: the arguments of a narration, outside the plugin. */
+export function isArgumentsFile(file, script = SCRIPT) {
+	if (typeof file !== "string" || !path.isAbsolute(file) || isNetworkPath(file)) return false;
+	try {
+		const target = realTarget(file);
+		if (!/^voice[A-Za-z0-9_-]*\.json$/i.test(path.basename(target))) return false;
+		const plugin = realpathSync(path.dirname(path.dirname(script)));
+		const inside = path.relative(plugin, target);
+		return inside === ".." || inside.startsWith(`..${path.sep}`) || path.isAbsolute(inside);
+	} catch {
+		return false;
+	}
+}
+
+const deny = (permissionDecisionReason) => ({
+	hookSpecificOutput: {
+		hookEventName: "PreToolUse",
+		permissionDecision: "deny",
+		permissionDecisionReason,
+	},
+});
+
+/** @param {{agent_type?: string, tool_name?: string, tool_input?: {command?: string, file_path?: string, notebook_path?: string}}} input */
 export function decide(input, script = SCRIPT) {
-	if (input?.agent_type !== VOICE_AGENT || input.tool_name !== "Bash") return null;
-	if (isSynthesisCommand(String(input.tool_input?.command ?? ""), script)) return null;
-	return {
-		hookSpecificOutput: {
-			hookEventName: "PreToolUse",
-			permissionDecision: "deny",
-			permissionDecisionReason: `The ${VOICE_AGENT} agent may only run: node "${script}" --args "<file>" --out "<folder>" (one command, no chaining, substitution or redirection).`,
-		},
-	};
+	if (input?.agent_type !== VOICE_AGENT) return null;
+	const given = input.tool_input;
+	if (input.tool_name === "Bash") {
+		if (isSynthesisCommand(String(given?.command ?? ""), script)) return null;
+		return deny(
+			`The ${VOICE_AGENT} agent may only run: node "${script}" --args "<file>" --out "<folder>" (one command, no chaining, substitution or redirection, and no network path: use a folder of this computer).`,
+		);
+	}
+	if (WRITERS.includes(input.tool_name)) {
+		if (isArgumentsFile(given?.file_path ?? given?.notebook_path, script)) return null;
+		return deny(
+			`The ${VOICE_AGENT} agent may only write the arguments of a narration: a file named voice.json (or voice-<name>.json), by its full path, in a folder of this computer outside the plugin.`,
+		);
+	}
+	return null;
 }
 
 async function main() {
